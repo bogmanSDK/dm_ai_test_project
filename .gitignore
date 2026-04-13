@@ -1,0 +1,13 @@
+.DS_Store
+
+# JetBrains IDE (local machine / caches — do not share)
+.idea/
+.dmtools/*
+!.dmtools/config.js
+dmtools.env
+dmtools-local.env
+input/
+output/
+
+# DMTools / Jira client HTTP cache (regenerated locally)
+cacheBasicJiraClient/

@@ -1,0 +1,57 @@
+# Scrum Master loop: runs agents/sm.json on a schedule (same as agents/README.md)
+name: SM Agent
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/20 * * * *"
+
+permissions:
+  contents: read
+
+env:
+  DMTOOLS_VERSION: v1.7.169
+
+jobs:
+  sm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "23"
+
+      - name: Cache DMTools
+        id: cache-dmtools
+        uses: actions/cache@v4
+        with:
+          path: ~/.dmtools
+          key: dmtools-${{ env.DMTOOLS_VERSION }}-${{ runner.os }}
+
+      - name: Install DMTools CLI
+        if: steps.cache-dmtools.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/epam/dm.ai/${{ env.DMTOOLS_VERSION }}/install.sh" | bash -s "${{ env.DMTOOLS_VERSION }}"
+
+      - name: Add DMTools to PATH
+        run: echo "$HOME/.dmtools/bin" >> "$GITHUB_PATH"
+
+      - name: Run SM agent
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_BASE_PATH: ${{ secrets.JIRA_BASE_PATH || vars.JIRA_BASE_PATH }}
+          JIRA_AUTH_TYPE: ${{ vars.JIRA_AUTH_TYPE || 'Basic' }}
+          # Required for github_trigger_workflow from agents/js/smAgent.js
+          SOURCE_GITHUB_TOKEN: ${{ secrets.PAT_GITHUB_TOKEN }}
+          SOURCE_GITHUB_WORKSPACE: ${{ github.repository_owner }}
+          SOURCE_GITHUB_REPOSITORY: ${{ github.event.repository.name }}
+          SOURCE_GITHUB_BASE_PATH: https://api.github.com
+          SOURCE_GITHUB_BRANCH: ${{ github.ref_name }}
+          DMTOOLS_INTEGRATIONS: ${{ vars.DMTOOLS_INTEGRATIONS || 'jira,github,cli,file' }}
+          DEFAULT_TRACKER: ${{ vars.DEFAULT_TRACKER || 'jira' }}
+        run: dmtools run agents/sm.json
