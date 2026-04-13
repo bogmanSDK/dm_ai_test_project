@@ -35,14 +35,15 @@ Run `mkdir -p outputs` first to ensure the directory exists.
 
 Write two output files:
 
-**`outputs/review_replies.json`** — **PRIMARY OUTPUT**: a reply for each review thread, posted inline inside the discussion. This is the main way the developer sees what was fixed. Be specific per thread — what exactly changed, which file/line, and why:
+**`outputs/review_replies.json`** — **PRIMARY OUTPUT**: a reply for each review thread, posted inline inside the discussion. This is the main way the developer sees what was fixed. Be specific per thread — what exactly changed, which file/line, and why. For each thread, set `inReplyToId` to the numeric `rootCommentId` and `threadId` to the string `id` from `pr_discussions_raw.json`.
+
 ```json
 {
   "replies": [
     {
-      "inReplyToId": <rootCommentId from pr_discussions_raw.json>,
-      "threadId": "<id from pr_discussions_raw.json>",
-      "reply": "Fixed: <concise but complete description — what changed, in which file, and why>"
+      "inReplyToId": 0,
+      "threadId": "replace-with-id-from-pr_discussions_raw.json",
+      "reply": "Fixed: concise but complete description — what changed, in which file, and why"
     }
   ]
 }

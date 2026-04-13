@@ -153,6 +153,8 @@ flowchart TD
     s_blocked -.->|"👤 human unblocks"| s_bl
 ```
 
+### Bug Pipeline
+
 ```mermaid
 flowchart TD
     classDef humanInput fill:#fef3c7,stroke:#f59e0b,color:#92400e,font-weight:bold
