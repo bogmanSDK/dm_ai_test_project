@@ -6,7 +6,7 @@ module.exports = {
 
     jira: {
         project: 'KAN',
-        parentTicket: 'KAN-1'
+        parentTicket: 'KAN-6'
     },
 
     git: {
