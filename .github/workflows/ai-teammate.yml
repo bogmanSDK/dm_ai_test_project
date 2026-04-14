@@ -89,6 +89,8 @@ jobs:
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
           JIRA_BASE_PATH: ${{ secrets.JIRA_BASE_PATH || vars.JIRA_BASE_PATH }}
           JIRA_AUTH_TYPE: ${{ vars.JIRA_AUTH_TYPE || 'Basic' }}
+          # Jira custom field mapping (e.g., Answer field id → name)
+          JIRA_FIELDS_MAPPING: ${{ vars.JIRA_FIELDS_MAPPING || secrets.JIRA_FIELDS_MAPPING }}
           # GitHub API for PRs / repo (same PAT pattern as DMTools skill)
           PAT_TOKEN: ${{ secrets.PAT_GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.PAT_GITHUB_TOKEN }}
